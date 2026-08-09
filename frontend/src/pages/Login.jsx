@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "../css/account.css";
 import background from "../assets/background.png";
 import { registerUser, loginUser } from "../services/authService";
+import { Link } from "react-router-dom";
 
 function Login() {
   const navigate = useNavigate();
@@ -17,7 +18,6 @@ function Login() {
 const handleLogin = async (e) => {e.preventDefault();
   try {
     const response = await loginUser(loginData);
-    alert("Login Successful!");
     console.log(response.data);
     localStorage.setItem("user", JSON.stringify(response.data));
     navigate("/quiz");
@@ -49,10 +49,10 @@ const handleRegister = async (e) => {e.preventDefault();
         <h2 className="logo">Quiz</h2>
 
         <nav className="navigation">
-          <a href="#">Home</a>
-          <a href="#">About</a>
-          <a href="#">Services</a>
-          <a href="#">Contact</a>
+          <Link to="/">Home</Link>
+          <Link to="/about">About</Link>
+          <Link to="/services">Services</Link>
+          <Link to="/contact">Contact</Link>
 
           <button className="btnLogin-popup" onClick={() => {setShowPopup(true); setIsRegister(true); }}>
             Sign Up
@@ -162,7 +162,7 @@ const handleRegister = async (e) => {e.preventDefault();
           <div className="remember-forget">
             <label>
             <input type="checkbox" required />
-            I   agree to the Terms & Conditions
+            I agree to the Terms & Conditions
             </label>
           </div>
 

@@ -13,7 +13,9 @@ public class SecurityConfig {
 
     private final OAuth2LoginSuccessHandler successHandler;
 
-    public SecurityConfig(OAuth2LoginSuccessHandler successHandler) {
+    public SecurityConfig(
+            OAuth2LoginSuccessHandler successHandler
+    ) {
         this.successHandler = successHandler;
     }
 
@@ -23,15 +25,43 @@ public class SecurityConfig {
     }
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http
+    ) throws Exception {
 
         http
             .csrf(csrf -> csrf.disable())
+
             .cors(Customizer.withDefaults())
+
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/login", "/api/register").permitAll()
+
+                // Login and Register
+                .requestMatchers(
+                    "/api/login",
+                    "/api/register"
+                ).permitAll()
+
+                // Quiz questions
+                .requestMatchers(
+                    "/api/questions/**"
+                ).permitAll()
+
+                // Quiz results
+                .requestMatchers(
+                    "/api/results/**"
+                ).permitAll()
+
+                // Google OAuth
+                .requestMatchers(
+                    "/oauth2/**",
+                    "/login/**"
+                ).permitAll()
+
+                // Everything else
                 .anyRequest().authenticated()
             )
+
             .oauth2Login(oauth -> oauth
                 .successHandler(successHandler)
             );
