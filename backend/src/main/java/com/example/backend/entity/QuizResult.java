@@ -5,30 +5,23 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "quiz_results")
 public class QuizResult {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String username;
-
     private String email;
-
     private int score;
-
     private int totalQuestions;
-
     private int percentage;
-
     public QuizResult() {
     }
 
     public QuizResult(
-            String username,
-            String email,
-            int score,
-            int totalQuestions,
-            int percentage
+        String username,
+        String email,
+        int score,
+        int totalQuestions,
+        int percentage
     ) {
         this.username = username;
         this.email = email;

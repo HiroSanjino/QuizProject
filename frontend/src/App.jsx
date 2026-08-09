@@ -12,23 +12,14 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-  <Route path="/" element={<Login />} />
-
-  <Route path="/quiz" element={<Quiz />} />
-
-  <Route
-    path="/quiz-history"
-    element={<QuizHistory />}
-  />
-
-  <Route path="/oauth-success" element={<OAuthSuccess />} />
-
-  <Route path="/about" element={<About />} />
-
-  <Route path="/services" element={<Services />} />
-
-  <Route path="/contact" element={<Contact />} />
-</Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/quiz" element={<Quiz />} />
+        <Route path="/quiz-history" element={<QuizHistory />}/>
+        <Route path="/oauth-success" element={<OAuthSuccess />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
     </BrowserRouter>
   );
 }

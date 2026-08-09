@@ -95,7 +95,6 @@ header {
     justify-content: center;
     align-items: center;
     overflow: hidden;
-
     transform: translate(-50%, -50%) scale(0);
     transition: transform .5s ease, height .3s ease;
 }

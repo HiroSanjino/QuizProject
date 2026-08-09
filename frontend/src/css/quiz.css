@@ -82,7 +82,7 @@ body {
 
 .main {
     min-height: 100vh;
-    background: url('Screenshot 2025-12-10 103407.png') no-repeat;
+    background: url('background.png') no-repeat;
     background-size: cover;
     background-position: center;
     pointer-events: auto;
@@ -98,23 +98,19 @@ body {
     position: relative;
     width: 100%;
     height: 100vh;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     overflow: hidden;
 }
 
 .home {
     position: absolute;
     left: 0;
-
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-
     transition: .8s ease;
 }
 
@@ -408,21 +404,17 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-
     width: 700px;
     background: rgba(15,23,42,.35);
     backdrop-filter: blur(12px);
     border: 2px solid #6FA8FF;
     border-radius: 6px;
     padding: 30px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-
     opacity: 0;
     pointer-events: none;
-
     transform: translate(-50%, -50%) scale(.8);
     transition: .5s ease;
 }
@@ -512,7 +504,6 @@ body {
 }
 
 @media (max-width: 768px) {
-
     .quiz-box,
     .result-box,
     .popup-info {
@@ -662,8 +653,7 @@ body {
     from {
         transform: scale(.6);
         opacity: 0;
-    }
-    to {
+    } to {
         transform: scale(1);
         opacity: 1;
     }
@@ -739,118 +729,95 @@ body {
     text-decoration: underline;
 }
 
-/* Responsive */
-
 @media (max-width:768px){
 
-.page-container{
-    width:95%;
-    padding:25px;
+    .page-container {
+        width: 95%;
+        padding: 25px;
+    }
+
+    .page-container h1 {
+        font-size: 32px;
+    }
+
+    .page-container p,
+    .page-container li {
+        font-size: 16px;
+    }
 }
 
-.page-container h1{
-    font-size:32px;
+.back-btn {
+    padding: 12px 24px;
+    margin-bottom: 30px;
+    border: none;
+    border-radius :10px;
+    background: #4A7FCF;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
 }
 
-.page-container p,
-.page-container li{
-    font-size:16px;
+.back-btn:hover {
+    background: #3a6bb8;
+    transform: translateX(-5px);
 }
 
+.result-message {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    line-height: 1.6;
 }
 
-.back-btn{
-    padding:12px 24px;
-    margin-bottom:30px;
-
-    border:none;
-    border-radius:10px;
-
-    background:#4A7FCF;
-    color:#fff;
-
-    font-size:16px;
-    font-weight:600;
-
-    cursor:pointer;
-    transition:.3s;
-}
-
-.back-btn:hover{
-    background:#3a6bb8;
-    transform:translateX(-5px);
-}
-
-.result-message{
-    margin-top:20px;
-    font-size:18px;
-    font-weight:600;
-    color:#fff;
-    text-align:center;
-    line-height:1.6;
-}
-
-/* Contact Form */
-
-.contact-form{
-    margin-top:30px;
-    display:flex;
-    flex-direction:column;
-    gap:18px;
+.contact-form {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .contact-form input,
-.contact-form textarea{
-
-    width:100%;
-    padding:15px;
-
-    border:none;
-    border-radius:10px;
-
-    background:rgba(255,255,255,.1);
-
-    color:#fff;
-    font-size:16px;
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    font-size: 16px;
 }
 
 .contact-form input::placeholder,
-.contact-form textarea::placeholder{
-    color:#ddd;
+.contact-form textarea::placeholder {
+    color: #ddd;
 }
 
-.contact-form textarea{
-    resize:none;
+.contact-form textarea {
+    resize: none;
 }
 
-.send-btn{
-
-    padding:15px;
-
-    border:none;
-    border-radius:10px;
-
-    background:#4A7FCF;
-
-    color:#fff;
-
-    font-size:18px;
-    font-weight:600;
-
-    cursor:pointer;
-    transition:.3s;
+.send-btn {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #4A7FCF;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
 }
 
-.send-btn:hover{
-
-    background:#366bc0;
+.send-btn:hover {
+    background: #366bc0;
 }
 
-.status-message{
-
-    margin-top:20px;
-
-    text-align:center;
-
-    font-weight:600;
+.status-message {
+    margin-top: 20px;
+    text-align: center;
+    font-weight: 600;
 }
